@@ -1,0 +1,476 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-sans: 'Lato', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+
+    /* Ultra Dark Obsidian + Crisp Architectural Light Palette */
+    --brand-obsidian: #040B16;
+    --brand-midnight: #071426;
+    --brand-navy: #0B213E;
+    --brand-primary: #004B95;
+    --brand-azure: #008DC9;
+    --brand-cyan: #38BDF8;
+    --brand-accent: #FB940F;
+    --brand-surface: #F3F7FC;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: #040B16;
+    color: #0f172a;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-condensed-industrial {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+  }
+
+  .font-mono-tech {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  ::selection {
+    background-color: #004B95;
+    color: #ffffff;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom Sleek Scrollbar for Showroom Index Rail */
+.showroom-rail-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+.showroom-rail-scroll::-webkit-scrollbar-track {
+  background: rgba(148, 163, 184, 0.14);
+  border-radius: 999px;
+}
+.showroom-rail-scroll::-webkit-scrollbar-thumb {
+  background: rgba(0, 141, 201, 0.55);
+  border-radius: 999px;
+}
+.showroom-rail-scroll::-webkit-scrollbar-thumb:hover {
+  background: #FB940F;
+}
+
+/* ==========================================================================
+   ULTRA DARK + LIGHT ARCHITECTURAL SURFACES & SIGNATURE BUTTONS
+   ========================================================================== */
+
+.industrial-grid-bg {
+  background-image: radial-gradient(rgba(125, 211, 252, 0.26) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* High-Contrast Signature Main Blue Gradient (Jet-Obsidian -> Saturated Royal Cobalt -> Luminous Electric Azure) */
+.itl-dark-gradient {
+  background-color: #020712;
+  background-image:
+    radial-gradient(circle at 88% 18%, rgba(56, 189, 248, 0.34), transparent 46%),
+    radial-gradient(circle at 12% 88%, rgba(251, 148, 15, 0.14), transparent 40%),
+    linear-gradient(
+      115deg,
+      rgba(2, 7, 18, 0.98) 18%,
+      rgba(0, 79, 168, 0.88) 62%,
+      rgba(0, 153, 229, 0.82) 100%
+    ),
+    radial-gradient(rgba(125, 211, 252, 0.28) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+}
+
+/* Signature White Button with Crisp #FB940F Offset Accent + Fast 160ms Sheen */
+.indotech-btn {
+  position: relative;
+  overflow: hidden;
+  background-color: #ffffff;
+  color: #040B16;
+  box-shadow: -4px 4px 0px 0px #FB940F;
+  border-radius: 6px;
+  transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+.indotech-btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.58), transparent);
+  transition: transform 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+.indotech-btn:hover::after {
+  transform: translateX(360%);
+}
+.indotech-btn:hover,
+.indotech-btn:focus-visible {
+  background-color: #008DC9;
+  color: #ffffff;
+  box-shadow: -2px 2px 0px 0px #FB940F;
+}
+
+/* Signature Cobalt-Azure Button with Crisp #FB940F Offset Accent + Fast Sheen */
+.indotech-btn-blue {
+  position: relative;
+  overflow: hidden;
+  background-image: linear-gradient(135deg, #004FA8 0%, #0095DB 100%);
+  color: #ffffff;
+  box-shadow: -4px 4px 0px 0px #FB940F;
+  border-radius: 6px;
+  transition: filter 0.16s ease, box-shadow 0.16s ease;
+}
+.indotech-btn-blue::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.34), transparent);
+  transition: transform 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+.indotech-btn-blue:hover::after {
+  transform: translateX(360%);
+}
+.indotech-btn-blue:hover,
+.indotech-btn-blue:focus-visible {
+  filter: brightness(1.12);
+  box-shadow: -2px 2px 0px 0px #FB940F;
+}
+
+/* Hover-Reversing High-Contrast Obsidian -> Royal Cobalt -> Electric Azure Band */
+.indotech-gradient-band {
+  position: relative;
+  background-color: #020712;
+  background-image:
+    radial-gradient(circle at 88% 18%, rgba(56, 189, 248, 0.34), transparent 46%),
+    linear-gradient(
+      115deg,
+      rgba(2, 7, 18, 0.98) 18%,
+      rgba(0, 79, 168, 0.88) 62%,
+      rgba(0, 153, 229, 0.82) 100%
+    ),
+    radial-gradient(rgba(125, 211, 252, 0.28) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 24px 24px;
+  overflow: hidden;
+}
+.indotech-gradient-band::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(
+    115deg,
+    rgba(0, 153, 229, 0.82) 0%,
+    rgba(0, 79, 168, 0.88) 44%,
+    rgba(2, 7, 18, 0.98) 100%
+  );
+  opacity: 0;
+  transition: opacity 0.32s ease;
+  pointer-events: none;
+}
+.indotech-gradient-band:hover::before {
+  opacity: 1;
+}
+
+/* Signature Dark Obsidian Button for Warm Amber/Gold Contrast Surfaces */
+.indotech-btn-dark {
+  position: relative;
+  overflow: hidden;
+  background-color: #040B16;
+  color: #ffffff;
+  box-shadow: -4px 4px 0px 0px #ffffff;
+  border-radius: 6px;
+  transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+.indotech-btn-dark::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transition: transform 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+.indotech-btn-dark:hover::after {
+  transform: translateX(360%);
+}
+.indotech-btn-dark:hover,
+.indotech-btn-dark:focus-visible {
+  background-color: #004B95;
+  color: #ffffff;
+  box-shadow: -2px 2px 0px 0px #ffffff;
+}
+
+/* Executive Industrial Amber/Gold Complementary Contrast Band */
+.itl-amber-contrast-band {
+  position: relative;
+  background-color: #FB940F;
+  background-image:
+    linear-gradient(
+      112deg,
+      rgba(245, 158, 11, 0.96) 0%,
+      rgba(251, 148, 15, 0.94) 52%,
+      rgba(224, 122, 0, 0.98) 100%
+    ),
+    radial-gradient(rgba(4, 11, 22, 0.16) 1px, transparent 1px);
+  background-size: 100% 100%, 22px 22px;
+  overflow: hidden;
+}
+.itl-amber-contrast-band::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(
+    112deg,
+    rgba(255, 255, 255, 0.18) 0%,
+    rgba(255, 255, 255, 0) 48%,
+    rgba(4, 11, 22, 0.08) 100%
+  );
+  opacity: 0;
+  transition: opacity 0.32s ease;
+  pointer-events: none;
+}
+.itl-amber-contrast-band:hover::before {
+  opacity: 1;
+}
+
+/* Vibrant Royal Cobalt Architectural Contrast Band */
+.itl-cobalt-contrast-band {
+  position: relative;
+  background-color: #004B95;
+  background-image:
+    linear-gradient(
+      110deg,
+      rgba(0, 58, 117, 0.96) 0%,
+      rgba(0, 91, 181, 0.94) 52%,
+      rgba(0, 141, 201, 0.95) 100%
+    ),
+    radial-gradient(rgba(255, 255, 255, 0.22) 1px, transparent 1px);
+  background-size: 100% 100%, 22px 22px;
+  overflow: hidden;
+}
+.itl-cobalt-contrast-band::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(
+    110deg,
+    rgba(0, 141, 201, 0.95) 0%,
+    rgba(0, 75, 149, 0.95) 55%,
+    rgba(0, 58, 117, 0.98) 100%
+  );
+  opacity: 0;
+  transition: opacity 0.32s ease;
+  pointer-events: none;
+}
+.itl-cobalt-contrast-band:hover::before {
+  opacity: 1;
+}
+
+/* Forged Carbon-Graphite & Brushed Steel Contrast Band (Matches Hero Banner Carbon + Gold) */
+.itl-graphite-contrast-band {
+  position: relative;
+  background-color: #151922;
+  background-image:
+    radial-gradient(circle at 86% 50%, rgba(251, 148, 15, 0.2), transparent 44%),
+    linear-gradient(
+      112deg,
+      rgba(17, 20, 27, 0.98) 0%,
+      rgba(34, 41, 54, 0.95) 52%,
+      rgba(22, 27, 36, 0.98) 100%
+    ),
+    radial-gradient(rgba(255, 255, 255, 0.18) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 22px 22px;
+  overflow: hidden;
+}
+.itl-graphite-contrast-band::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(
+    112deg,
+    rgba(251, 148, 15, 0.1) 0%,
+    rgba(39, 47, 62, 0.35) 50%,
+    rgba(17, 20, 27, 0.25) 100%
+  );
+  opacity: 0;
+  transition: opacity 0.32s ease;
+  pointer-events: none;
+}
+.itl-graphite-contrast-band:hover::before {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   ULTRA-LEVEL AMBIENT KINETIC KEYFRAMES (GPU COMPOSITED 60FPS)
+   ========================================================================== */
+
+@keyframes itlOrbitSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes itlOrbitSpinReverse {
+  0% {
+    transform: rotate(360deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes itlLevitate {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes itlLaserScan {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.7;
+  }
+  80% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(380%);
+    opacity: 0;
+  }
+}
+
+@keyframes itlAuroraDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(28px, -18px, 0) scale(1.12);
+    opacity: 0.85;
+  }
+}
+
+@keyframes itlMarqueeLeft {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes itlMarqueeRight {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes itlBarProgress {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.animate-orbit-slow {
+  animation: itlOrbitSpin 22s linear infinite;
+}
+
+.animate-orbit-reverse {
+  animation: itlOrbitSpinReverse 16s linear infinite;
+}
+
+.animate-levitate {
+  animation: itlLevitate 3.4s ease-in-out infinite;
+}
+
+.animate-laser-scan {
+  animation: itlLaserScan 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-aurora-drift {
+  animation: itlAuroraDrift 7s ease-in-out infinite;
+}
+
+.animate-slide-progress {
+  transform-origin: left center;
+  animation: itlBarProgress 2.2s linear forwards;
+}
+
+.animate-showcase-progress {
+  transform-origin: left center;
+  animation: itlBarProgress 2s linear forwards;
+}
+
+.animate-showroom-progress {
+  transform-origin: left center;
+  animation: itlBarProgress 3.6s linear forwards;
+}
+
+/* Fast Dual-Direction Kinetic Marquees */
+.itl-marquee-left {
+  display: flex;
+  width: max-content;
+  animation: itlMarqueeLeft 13s linear infinite;
+}
+.itl-marquee-left:hover {
+  animation-play-state: paused;
+}
+
+.itl-marquee-right {
+  display: flex;
+  width: max-content;
+  animation: itlMarqueeRight 12s linear infinite;
+}
+.itl-marquee-right:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-orbit-slow,
+  .animate-orbit-reverse,
+  .animate-levitate,
+  .animate-laser-scan,
+  .animate-aurora-drift,
+  .animate-slide-progress,
+  .animate-showcase-progress,
+  .animate-showroom-progress,
+  .itl-marquee-left,
+  .itl-marquee-right {
+    animation: none !important;
+    transition: none !important;
+  }
+}
